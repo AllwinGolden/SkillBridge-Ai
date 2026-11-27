@@ -1,0 +1,944 @@
+
+/* =========================================================
+   SKILLBRIDGE AI
+   MULTI JOB COMPARISON - COMPLETE STYLESHEET
+   Compatible with existing MultiJobComparison.jsx
+========================================================= */
+
+/* ---------------------------------------------------------
+   1. ROOT & DESIGN VARIABLES
+--------------------------------------------------------- */
+
+.multi-job-comparison {
+  --mjc-bg: #090e1b;
+  --mjc-card: #101829;
+  --mjc-card-hover: #141f34;
+  --mjc-border: #263249;
+  --mjc-border-hover: #4f7df3;
+  --mjc-primary: #4f7df3;
+  --mjc-purple: #8059e8;
+  --mjc-text: #f8fafc;
+  --mjc-muted: #96a6c0;
+  --mjc-success: #34d399;
+  --mjc-danger: #fb7185;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 30px !important;
+  color: var(--mjc-text);
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.multi-job-comparison *,
+.multi-job-comparison *::before,
+.multi-job-comparison *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   2. PAGE HEADER
+--------------------------------------------------------- */
+
+.multi-job-comparison > div:first-child {
+  margin-bottom: 28px !important;
+}
+
+.multi-job-comparison > div:first-child h2 {
+  color: var(--mjc-text);
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+  margin: 0 0 9px;
+}
+
+.multi-job-comparison > div:first-child p {
+  color: var(--mjc-muted) !important;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------
+   3. COMMON CARD DESIGN
+--------------------------------------------------------- */
+
+.multi-job-comparison > .card {
+  background: var(--mjc-card);
+  border: 1px solid var(--mjc-border) !important;
+  border-radius: 16px;
+  box-shadow: none !important;
+  margin-bottom: 22px !important;
+  overflow: visible;
+  transition: border-color 0.2s ease;
+}
+
+.multi-job-comparison > .card:hover {
+  border-color: #354766 !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.multi-job-comparison > .card > .card-body {
+  padding: 28px !important;
+  min-width: 0;
+}
+
+/* Section headings */
+
+.multi-job-comparison .card-body h5 {
+  color: var(--mjc-text);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+  margin-top: 0;
+}
+
+.multi-job-comparison .card-body h5 i {
+  color: #829bff;
+}
+
+/* ---------------------------------------------------------
+   4. RESUME SELECTION
+--------------------------------------------------------- */
+
+.multi-job-comparison .form-select {
+  width: 100%;
+  max-width: 550px;
+  min-height: 49px;
+  padding: 12px 42px 12px 15px;
+
+  background-color: var(--mjc-bg);
+  color: var(--mjc-text);
+  border: 1px solid #35435d;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.multi-job-comparison .form-select:hover {
+  border-color: #526da8;
+}
+
+.multi-job-comparison .form-select:focus {
+  background-color: var(--mjc-bg);
+  color: var(--mjc-text);
+  border-color: var(--mjc-primary);
+  box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.16);
+}
+
+.multi-job-comparison .form-select option {
+  background: var(--mjc-card);
+  color: var(--mjc-text);
+}
+
+.multi-job-comparison .form-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* No resume message */
+
+.multi-job-comparison .card-body small.text-muted {
+  color: var(--mjc-muted) !important;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   5. JOB SELECTION HEADER
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.multi-job-comparison .multi-job-header h5 {
+  color: var(--mjc-text);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0 0 7px !important;
+}
+
+.multi-job-comparison .multi-job-header small {
+  display: block;
+  color: var(--mjc-muted) !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.multi-job-comparison .multi-job-header .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 7px 13px;
+
+  background: linear-gradient(
+    110deg,
+    var(--mjc-primary),
+    var(--mjc-purple)
+  ) !important;
+
+  color: #ffffff !important;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   6. JOB LIST GRID
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Important: Override Bootstrap column widths */
+
+.multi-job-comparison .multi-job-list > div {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------
+   7. INDIVIDUAL JOB CARDS
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-list .card {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height: 175px;
+
+  background: var(--mjc-card);
+  border: 1px solid var(--mjc-border) !important;
+  border-radius: 13px;
+
+  box-shadow: none !important;
+  overflow: hidden;
+
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+/* Avoid unnecessary movement */
+
+.multi-job-comparison .multi-job-list .card:hover {
+  background: var(--mjc-card-hover);
+  border-color: #526da8 !important;
+  transform: none;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Selected job card */
+
+.multi-job-comparison .multi-job-list .card.border-primary {
+  background: rgba(79, 125, 243, 0.07);
+  border: 1px solid var(--mjc-primary) !important;
+
+  box-shadow: 0 0 0 1px rgba(79, 125, 243, 0.08) !important;
+}
+
+/* Job card content */
+
+.multi-job-comparison .multi-job-list .card-body {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  padding: 22px !important;
+  gap: 13px;
+}
+
+/* ---------------------------------------------------------
+   8. JOB TITLE & CHECKBOX
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-list .form-check {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+}
+
+.multi-job-comparison .multi-job-list .form-check-input {
+  position: relative;
+  float: none;
+
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+
+  margin: 0;
+  background-color: var(--mjc-bg);
+  border: 1px solid #52617d;
+  border-radius: 4px;
+
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.multi-job-comparison .multi-job-list .form-check-input:checked {
+  background-color: var(--mjc-primary);
+  border-color: var(--mjc-primary);
+}
+
+.multi-job-comparison .multi-job-list .form-check-input:focus {
+  border-color: var(--mjc-primary);
+  box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.17);
+}
+
+.multi-job-comparison .multi-job-list .form-check-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.multi-job-comparison .multi-job-list .form-check-label {
+  min-width: 0;
+  color: var(--mjc-text);
+
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   9. COMPANY NAME
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-list .card-body > p {
+  display: block;
+
+  color: var(--mjc-muted) !important;
+  font-size: 13px;
+  line-height: 1.6;
+
+  margin: 0 !important;
+}
+
+.multi-job-comparison .multi-job-list .card-body > p i {
+  color: #829bff;
+  margin-right: 5px;
+}
+
+/* ---------------------------------------------------------
+   10. REQUIRED SKILLS
+--------------------------------------------------------- */
+
+.multi-job-comparison .multi-job-list .card-body > .mt-3 {
+  margin-top: 3px !important;
+  width: 100%;
+}
+
+.multi-job-comparison .multi-job-list .card-body > .mt-3 small {
+  color: var(--mjc-muted) !important;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.multi-job-comparison .multi-job-list .card-body > .mt-3 .d-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px !important;
+
+  margin-top: 10px !important;
+}
+
+/* Common skill badges */
+
+.multi-job-comparison .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Required skill badges */
+
+.multi-job-comparison .bg-light {
+  background: #1c2940 !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #35435d !important;
+}
+
+/* ---------------------------------------------------------
+   11. COMPARE BUTTON SECTION
+--------------------------------------------------------- */
+
+.multi-job-comparison .card-body > .mt-4 {
+  margin-top: 28px !important;
+  padding-top: 0;
+}
+
+.multi-job-comparison .btn-primary {
+  min-height: 45px;
+  min-width: 210px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 22px;
+
+  background: linear-gradient(
+    110deg,
+    var(--mjc-primary),
+    var(--mjc-purple)
+  );
+
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+
+  box-shadow: 0 5px 16px rgba(79, 125, 243, 0.16);
+  transition: filter 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.multi-job-comparison .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(
+    110deg,
+    #648bff,
+    #926cf5
+  );
+
+  color: #ffffff;
+  filter: brightness(1.05);
+  transform: none;
+
+  box-shadow: 0 7px 20px rgba(79, 125, 243, 0.25);
+}
+
+.multi-job-comparison .btn-primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.25);
+}
+
+.multi-job-comparison .btn-primary:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------------------------------------------------------
+   12. LOADING STATE
+--------------------------------------------------------- */
+
+.multi-job-comparison .spinner-border {
+  color: #829bff !important;
+}
+
+.multi-job-comparison .spinner-border-sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.multi-job-comparison .text-center.py-4 {
+  padding: 32px 15px !important;
+}
+
+.multi-job-comparison .text-center.py-4 p {
+  color: var(--mjc-muted) !important;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------
+   13. ERROR & EMPTY STATES
+--------------------------------------------------------- */
+
+.multi-job-comparison .alert {
+  border-radius: 11px;
+  padding: 15px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.multi-job-comparison .alert-danger {
+  background: rgba(244, 63, 94, 0.09);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #fda4af;
+}
+
+.multi-job-comparison .alert-info {
+  background: rgba(79, 125, 243, 0.09);
+  border: 1px solid rgba(79, 125, 243, 0.25);
+  color: #a5baff;
+}
+
+/* ---------------------------------------------------------
+   14. COMPARISON RESULTS SECTION
+--------------------------------------------------------- */
+
+.multi-job-comparison > div > .mt-4 {
+  margin-top: 30px !important;
+}
+
+.multi-job-comparison .mt-4 > h4 {
+  color: var(--mjc-text);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 22px !important;
+}
+
+/* Best match alert */
+
+.multi-job-comparison .alert-success {
+  background: linear-gradient(
+    120deg,
+    rgba(16, 185, 129, 0.12),
+    rgba(79, 125, 243, 0.09)
+  );
+
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 14px;
+
+  color: var(--mjc-text);
+  padding: 23px;
+  margin-bottom: 24px !important;
+}
+
+.multi-job-comparison .alert-success h5 {
+  color: #6ee7b7;
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+.multi-job-comparison .alert-success h4 {
+  color: var(--mjc-text);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.multi-job-comparison .alert-success p {
+  color: #a7b8ce;
+  font-size: 13px;
+  margin: 0;
+}
+
+.multi-job-comparison .alert-success i {
+  color: #fbbf24;
+}
+
+/* ---------------------------------------------------------
+   15. RESULT CARDS GRID
+--------------------------------------------------------- */
+
+.multi-job-comparison .row.g-4 {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 22px;
+}
+
+.multi-job-comparison .row.g-4 > div {
+  min-width: 0;
+}
+
+.multi-job-comparison .row.g-4 .card {
+  width: 100%;
+  height: 100%;
+
+  background: var(--mjc-card);
+  border: 1px solid var(--mjc-border) !important;
+  border-radius: 15px;
+
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.multi-job-comparison .row.g-4 .card:hover {
+  background: var(--mjc-card-hover);
+  transform: none;
+  border-color: #526da8 !important;
+  box-shadow: none !important;
+}
+
+.multi-job-comparison .row.g-4 .card-body {
+  padding: 25px !important;
+}
+
+/* Best match result card */
+
+.multi-job-comparison .row.g-4 .card.border-success {
+  border: 1.5px solid #10b981 !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.07) !important;
+}
+
+/* ---------------------------------------------------------
+   16. RESULT CARD CONTENT
+--------------------------------------------------------- */
+
+.multi-job-comparison .row.g-4 .card h5 {
+  color: var(--mjc-text);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin-bottom: 7px;
+}
+
+.multi-job-comparison .row.g-4 .card p.text-muted {
+  color: var(--mjc-muted) !important;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Match percentage */
+
+.multi-job-comparison .row.g-4 .card h2.text-primary {
+  color: #829bff !important;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 13px 0;
+}
+
+/* Progress bar */
+
+.multi-job-comparison .progress {
+  width: 100%;
+  height: 9px;
+  background: #263249;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 13px !important;
+}
+
+.multi-job-comparison .progress-bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--mjc-primary),
+    var(--mjc-purple)
+  );
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+/* Matched skills summary */
+
+.multi-job-comparison .row.g-4 .card p.small {
+  color: var(--mjc-muted) !important;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------
+   17. MATCHED & MISSING SKILLS
+--------------------------------------------------------- */
+
+.multi-job-comparison .row.g-4 .card hr {
+  border: 0;
+  border-top: 1px solid #344158;
+  opacity: 1;
+  margin: 20px 0;
+}
+
+.multi-job-comparison .row.g-4 .card h6 {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.multi-job-comparison .row.g-4 .card h6.text-success {
+  color: var(--mjc-success) !important;
+}
+
+.multi-job-comparison .row.g-4 .card h6.text-danger {
+  color: var(--mjc-danger) !important;
+}
+
+.multi-job-comparison .row.g-4 .card h6 i {
+  margin-right: 5px;
+}
+
+/* Skill lists */
+
+.multi-job-comparison .row.g-4 .card .d-flex.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px !important;
+  margin-bottom: 18px !important;
+}
+
+.multi-job-comparison .row.g-4 .card .d-flex.flex-wrap:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Matched skill badges */
+
+.multi-job-comparison .bg-success-subtle {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.22);
+}
+
+/* Missing skill badges */
+
+.multi-job-comparison .bg-danger-subtle {
+  background: rgba(244, 63, 94, 0.11) !important;
+  color: #fda4af !important;
+  border: 1px solid rgba(244, 63, 94, 0.22);
+}
+
+/* Best match badge */
+
+.multi-job-comparison .row.g-4 .badge.bg-success {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  margin-bottom: 15px !important;
+}
+
+/* ---------------------------------------------------------
+   18. GENERAL TEXT & ICONS
+--------------------------------------------------------- */
+
+.multi-job-comparison .text-muted {
+  color: var(--mjc-muted) !important;
+}
+
+.multi-job-comparison .text-primary {
+  color: #829bff !important;
+}
+
+.multi-job-comparison .text-success {
+  color: var(--mjc-success) !important;
+}
+
+.multi-job-comparison .text-danger {
+  color: var(--mjc-danger) !important;
+}
+
+/* ---------------------------------------------------------
+   19. RESPONSIVE - TABLET
+--------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  .multi-job-comparison {
+    padding: 24px !important;
+  }
+
+  .multi-job-comparison .multi-job-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .multi-job-comparison > .card > .card-body {
+    padding: 23px !important;
+  }
+
+  .multi-job-comparison .multi-job-list .card-body {
+    padding: 19px !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   20. RESPONSIVE - MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .multi-job-comparison {
+    padding: 19px !important;
+  }
+
+  .multi-job-comparison > div:first-child {
+    margin-bottom: 23px !important;
+  }
+
+  .multi-job-comparison > div:first-child h2 {
+    font-size: 23px;
+  }
+
+  .multi-job-comparison > div:first-child p {
+    font-size: 13px;
+  }
+
+  .multi-job-comparison > .card > .card-body {
+    padding: 19px !important;
+  }
+
+  .multi-job-comparison .multi-job-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .multi-job-comparison .multi-job-header h5 {
+    font-size: 15px;
+  }
+
+  .multi-job-comparison .multi-job-header small {
+    font-size: 12px;
+  }
+
+  .multi-job-comparison .multi-job-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .multi-job-comparison .multi-job-list .card {
+    min-height: 150px;
+  }
+
+  .multi-job-comparison .multi-job-list .card-body {
+    padding: 19px !important;
+  }
+
+  .multi-job-comparison .card-body > .mt-4 {
+    margin-top: 22px !important;
+  }
+
+  .multi-job-comparison .btn-primary {
+    width: 100%;
+  }
+
+  .multi-job-comparison .row.g-4 {
+    row-gap: 16px;
+  }
+
+  .multi-job-comparison .row.g-4 .card-body {
+    padding: 21px !important;
+  }
+
+  .multi-job-comparison .alert-success {
+    padding: 19px;
+  }
+}
+
+/* ---------------------------------------------------------
+   21. RESPONSIVE - SMALL MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .multi-job-comparison {
+    padding: 14px !important;
+  }
+
+  .multi-job-comparison > div:first-child h2 {
+    font-size: 21px;
+  }
+
+  .multi-job-comparison > .card > .card-body {
+    padding: 16px !important;
+  }
+
+  .multi-job-comparison .multi-job-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .multi-job-comparison .multi-job-header .badge {
+    align-self: flex-start;
+  }
+
+  .multi-job-comparison .multi-job-list .card-body {
+    padding: 17px !important;
+  }
+
+  .multi-job-comparison .multi-job-list .form-check-label {
+    font-size: 14px;
+  }
+
+  .multi-job-comparison .form-select {
+    max-width: 100%;
+  }
+
+  .multi-job-comparison .row.g-4 .card h2.text-primary {
+    font-size: 31px;
+  }
+
+  .multi-job-comparison .mt-4 > h4 {
+    font-size: 19px;
+  }
+}
+
+/* ---------------------------------------------------------
+   22. ACCESSIBILITY & INTERACTION
+--------------------------------------------------------- */
+
+.multi-job-comparison button:focus-visible,
+.multi-job-comparison input:focus-visible,
+.multi-job-comparison select:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-job-comparison *,
+  .multi-job-comparison *::before,
+  .multi-job-comparison *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}

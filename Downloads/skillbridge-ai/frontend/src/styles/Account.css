@@ -1,0 +1,382 @@
+
+.account-page {
+  color: #edf1ff;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 28px;
+}
+
+.account-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.account-eyebrow {
+  color: #a99aff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 9px;
+}
+
+.account-heading h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 0;
+  letter-spacing: -0.8px;
+}
+
+.account-subtitle {
+  color: #9daac8;
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.account-profile-card,
+.account-info-card,
+.account-security-card {
+  background: #101a30;
+  border: 1px solid #273450;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.account-profile-cover {
+  height: 115px;
+  background:
+    radial-gradient(ellipse at 80% 20%, #483a8a 0%, transparent 45%),
+    linear-gradient(115deg, #20244b, #252044 55%, #182a48);
+  border-bottom: 1px solid #37345f;
+}
+
+.account-profile-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 25px 24px;
+}
+
+.account-profile-photo {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #101a30;
+  margin-top: -38px;
+  position: relative;
+  background: #29234d;
+}
+
+.account-profile-initial {
+  display: grid;
+  place-items: center;
+  color: #e6dfff;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.account-profile-identity {
+  min-width: 0;
+  flex: 1;
+  padding-top: 13px;
+}
+
+.account-profile-identity h2 {
+  font-size: 21px;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.account-profile-identity > p {
+  color: #aab6d0;
+  font-size: 13px;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #70e0b4;
+  font-size: 12px;
+}
+
+.account-status span {
+  width: 7px;
+  height: 7px;
+  background: #35d69a;
+  border-radius: 50%;
+}
+
+.account-primary-button,
+.account-secondary-button {
+  padding: 11px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.account-primary-button {
+  background: #7562e8;
+  border: 1px solid #8b7aff;
+  color: white;
+}
+
+.account-primary-button:hover {
+  background: #8675f7;
+}
+
+.account-section-title {
+  margin: 32px 0 17px;
+}
+
+.account-section-title h2 {
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.account-section-title p {
+  color: #9daac8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.account-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.account-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px;
+  min-width: 0;
+}
+
+.account-info-icon,
+.account-security-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #252044;
+  border: 1px solid #40376f;
+  color: #b5a8ff;
+  font-size: 20px;
+}
+
+.account-info-card > div {
+  min-width: 0;
+}
+
+.account-info-card p {
+  color: #9daac8;
+  font-size: 12px;
+  margin: 2px 0 9px;
+}
+
+.account-info-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-info-card small {
+  display: block;
+  color: #7888aa;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.account-security-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 22px;
+}
+
+.account-security-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-security-text h3 {
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.account-security-text p {
+  color: #9daac8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.account-secondary-button {
+  color: #c5bcff;
+  border: 1px solid #51448f;
+  background: #201d3c;
+}
+
+.account-secondary-button:hover {
+  background: #302858;
+}
+
+@media (max-width: 650px) {
+  .account-profile-content {
+    flex-wrap: wrap;
+    padding: 0 17px 20px;
+    gap: 12px;
+  }
+
+  .account-profile-identity {
+    flex-basis: calc(100% - 110px);
+  }
+
+  .account-primary-button {
+    width: 100%;
+  }
+
+  .account-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-security-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .account-secondary-button {
+    width: 100%;
+  }
+}
+
+.account-edit-card {
+  max-width: 760px;
+  padding: 28px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 20px;
+  background: rgba(20, 24, 48, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.account-edit-photo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.account-edit-photo img,
+.account-edit-photo-fallback {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(167, 139, 250, 0.6);
+}
+
+.account-edit-photo-fallback {
+  display: grid;
+  place-items: center;
+  background: #292348;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.account-upload-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.account-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-edit-field label {
+  color: #e7e7f2;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-edit-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #343451;
+  border-radius: 10px;
+  outline: none;
+  background: #11152b;
+  color: #f5f5ff;
+  font: inherit;
+}
+
+.account-edit-field input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.account-edit-field input[readonly] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.account-edit-field small {
+  color: #969ab4;
+  font-size: 12px;
+}
+
+.account-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.account-edit-error {
+  margin: 0;
+  color: #ff929d;
+  font-size: 14px;
+}
+
+.account-remove-photo {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #ff929d;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .account-edit-card {
+    padding: 18px;
+  }
+
+  .account-edit-actions {
+    flex-direction: column-reverse;
+  }
+
+  .account-edit-actions button {
+    width: 100%;
+  }
+}

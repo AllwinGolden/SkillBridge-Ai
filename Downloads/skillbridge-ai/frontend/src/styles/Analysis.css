@@ -1,0 +1,76 @@
+/* AI analysis, history, roadmap, and settings pages */
+.panel {
+  border: 1px solid #263249;
+  border-radius: 14px;
+  background: #101829;
+  padding: 22px;
+}
+.analysis-control {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.analysis-control > div { display: flex; flex: 1; flex-direction: column; gap: 9px; min-width: 0; }
+.analysis-control label, .settings-panel label { color: #dbe5f5; font-size: 13px; font-weight: 600; }
+.analysis-control select {
+  width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid #34415d;
+  border-radius: 9px; background: #0c1427; color: #e5eaf5;
+}
+.primary-action {
+  min-height: 44px; padding: 0 17px; border: 0; border-radius: 9px;
+  background: linear-gradient(100deg,#4f7df3,#8059e8); color: white;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.primary-action:disabled { opacity: .55; cursor: not-allowed; }
+.analysis-message { margin: 14px 0; }
+.analysis-results { display: grid; gap: 18px; margin-top: 18px; }
+.analysis-overview { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.analysis-overview h2 { margin: 0 0 10px; font-size: 20px; }
+.analysis-overview p:not(.eyebrow) { margin: 0; color: #9aa9c1; font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
+.score-ring {
+  --score: 0deg; flex-shrink: 0; width: 112px; height: 112px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: conic-gradient(#8b7cf6 var(--score), #263249 0);
+  position: relative;
+}
+.score-ring::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #101829; }
+.score-ring > div { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.score-ring strong { font-size: 27px; color: #f8fafc; }
+.score-ring span { font-size: 10px; color: #8d9cb3; }
+.analysis-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.analysis-card { padding: 20px; border: 1px solid #263249; border-radius: 13px; background: #101829; min-width: 0; }
+.analysis-card h3 { margin: 0 0 14px; font-size: 15px; }
+.analysis-card ul { margin: 0; padding-left: 19px; color: #aab7cb; font-size: 12px; line-height: 1.8; }
+.analysis-card li { padding-left: 3px; margin: 5px 0; overflow-wrap: anywhere; }
+.analysis-card > p { color: #7f8ea7; font-size: 12px; line-height: 1.7; }
+.analysis-positive h3 { color: #78e6b0; }
+.analysis-warning h3 { color: #fbbf79; }
+.analysis-neutral h3 { color: #83c5ff; }
+.analysis-suggestions h3 { color: #b7a5ff; }
+.analysis-history { margin-top: 22px; }
+.analysis-history .section-heading { margin-bottom: 14px; }
+.muted-copy { color: #8d9cb3; font-size: 12px; line-height: 1.7; }
+.history-list { display: grid; gap: 10px; }
+.history-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px; border: 1px solid #263249; border-radius: 10px; }
+.history-row > div { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.history-row strong { font-size: 12px; color: #e5eaf5; }
+.history-row small, .history-row span { font-size: 10px; color: #8d9cb3; overflow-wrap: anywhere; }
+.roadmap-list { display: grid; gap: 13px; }
+.roadmap-step { display: flex; gap: 16px; padding: 20px; border: 1px solid #263249; border-radius: 13px; background: #101829; }
+.roadmap-number { width: 42px; height: 42px; display: grid; place-items: center; flex-shrink: 0; border-radius: 11px; background: #25264b; color: #b7a5ff; font-weight: 800; font-size: 12px; }
+.roadmap-step h3 { margin: 1px 0 7px; font-size: 14px; }
+.roadmap-step p { margin: 0; color: #8d9cb3; font-size: 12px; line-height: 1.8; }
+.roadmap-note { margin-top: 15px; color: #7f8ea7; font-size: 11px; }
+.settings-panel { max-width: 680px; }
+.settings-panel .form-group { margin-bottom: 18px; }
+.settings-panel input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid #34415d; border-radius: 9px; background: #0c1427; color: #f8fafc; }
+.settings-panel .primary-action { min-width: 150px; }
+@media (max-width: 650px) {
+  .analysis-control, .analysis-overview { align-items: stretch; flex-direction: column; }
+  .analysis-grid { grid-template-columns: 1fr; }
+  .score-ring { align-self: center; }
+  .panel { padding: 16px; }
+  .history-row { align-items: flex-start; flex-direction: column; }
+}

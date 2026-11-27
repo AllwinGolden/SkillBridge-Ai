@@ -1,0 +1,24 @@
+/* Small auth refinements; base auth styling remains in App.css. */
+.auth-card form { margin-top: 4px; }
+.auth-card form button:hover:not(:disabled), .primary-action:hover:not(:disabled), .upload-button:hover:not(:disabled) { filter: brightness(1.08); }
+.auth-card input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #9cafff; outline-offset: 2px; }
+.login-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px 0 14px;
+}
+
+.login-forgot-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b9adff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-forgot-link:hover {
+  color: #ddd6ff;
+  text-decoration: underline;
+}

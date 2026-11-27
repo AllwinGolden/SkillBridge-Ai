@@ -1,0 +1,101 @@
+
+.interview-timer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 220px;
+  padding: 12px 20px;
+  border: 1px solid rgba(16, 185, 129, 0.65);
+  border-radius: 16px;
+  background: rgba(16, 185, 129, 0.09);
+  color: #10d99a;
+  transition: all 0.3s ease;
+}
+
+.timer-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.timer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timer-label {
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.timer-value {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.interview-timer.timer-warning {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.timer-warning .timer-value {
+  color: #fbbf24;
+}
+
+.interview-timer.timer-expired {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.timer-expired .timer-value {
+  color: #f87171;
+}
+
+@media (max-width: 576px) {
+  .interview-timer {
+    min-width: 0;
+    padding: 9px 13px;
+    gap: 9px;
+  }
+
+  .timer-icon {
+    font-size: 26px;
+  }
+
+  .timer-value {
+    font-size: 22px;
+  }
+
+  .timer-label {
+    font-size: 11px;
+  }
+}
+
+/* Two-minute warning effect */
+.timer-warning {
+  animation: timerPulse 1.2s infinite;
+}
+
+.timer-warning-message {
+  display: block;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+  }
+}
